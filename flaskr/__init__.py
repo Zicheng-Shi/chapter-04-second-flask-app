@@ -10,11 +10,9 @@ from flask_cors import CORS
 # test_config can be used to provide different configurations for testing
 def create_app(test_config=None):
     # Create the Flask application instance
-    # instance_relative_config=True allows configuration files in a separate instance folder
     app = Flask(__name__, instance_relative_config=True)
 
     # Enable Cross-Origin Resource Sharing (CORS) for the entire application
-    # This allows requests from any origin by default
     CORS(app)
 
     # Modify every response after the route handler executes
@@ -23,11 +21,11 @@ def create_app(test_config=None):
         # Allow the client to send these headers in their requests
         response.headers.add('Access-Control-Allow-Headers', 'Content-Type, Authorization')
 
-        # Allow these HTTP methods for CORS preflight requests
-        response.headers.add('Access-Control-Allow- Methods', 'GET, POST, PATCH, DELETE, OPTIONS')
+        response.headers.add('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS')
 
         return response
 
+    
     # Define a simple route for the root URL
     @app.route('/')
     def hello_world():
@@ -35,4 +33,4 @@ def create_app(test_config=None):
         return jsonify({'message':'HELLO, WORLD!'})
 
     # Return the Flask app instance to be run by 'flask run'
-return app
+    return app
